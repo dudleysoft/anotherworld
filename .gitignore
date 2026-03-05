@@ -1,0 +1,12 @@
+*.o
+*.bin
+cat.bmp
+couple.bmp
+group.bmp
+picture.bmp
+picture.png
+picture.raw
+amiga/**
+data/**
+captures/**
+dis_*.txt

@@ -1,0 +1,18 @@
+{
+    "makefile.extensionOutputFolder": "./.vscode",
+    "files.associations": {
+        "ctype.h": "c",
+        "sdl.h": "c",
+        "*.inc": "c"
+    },
+    "makefile.makefilePath": "Makefile.win",
+    "makefile.configureOnOpen": false,
+    "makefile.launchConfigurations": [
+        {
+            "cwd": "d:\\Beeb\\beebScreen",
+            "binaryPath": "d:\\Beeb\\beebScreen\\temp",
+            "binaryArgs": []
+        }
+    ],
+    "makefile.makeDirectory": "."
+}

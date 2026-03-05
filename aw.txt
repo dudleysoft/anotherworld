@@ -1,0 +1,9 @@
+Another World
+By Eric Chahi
+Ported to the BBC Micro by James Watson
+Version 0.1
+
+Amiga Version
+Loading resource: 65535 (1)
+Loading resource: 65535 (1)
+Loading resource: 65535 (1)

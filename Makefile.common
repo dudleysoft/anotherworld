@@ -1,0 +1,32 @@
+
+
+# Makefile.common
+# ===============
+
+# This is the shared makefile for all platforms
+
+# Add your object files here
+
+cleanall: clean depclean 
+
+clean: 
+	$(RM) $(OBJ) $(BEEB_OBJ) $(TARGET) beebScreen/*.bin
+
+remake: clean $(TARGET)
+
+depclean:
+	$(RM) $(OBJ:.o=.d)
+
+%.d: %.c
+	$(CC) -M -MG $(DEPFLAGS) $< | sed -e 's@ /[^ ]*@@g' -e 's@^\(.*\)\.o:@\1.d \1.o:@' > $@
+
+include $(SRC:.c=.d)
+	
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+%.o: %.s
+	$(CC) $(CFLAGS) -c $< -o $@
+	
+
+

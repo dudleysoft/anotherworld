@@ -1,0 +1,3 @@
+TARGET = AW
+
+OBJ := main.o vm.o resource.o file.o data.o video.o sys.o

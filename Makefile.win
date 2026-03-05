@@ -1,0 +1,46 @@
+# Makefile.win
+# ============
+
+# This is the makefile that sets up a BeebScreen project for building on Windows
+
+# Tools
+CC = gcc
+LD = gcc
+OBJCOPY = objcopy
+RM = rm
+ECHO = echo
+
+# Temporary file to hold our unconverted binary file
+TEMP = temp
+
+CFLAGS := -I"SDL/include" -L"SDL/lib" -g -w -Wl,-subsystem,windows -Wl,-Map,test.map -lmingw32 -lSDL2main -lSDL2 -DWINDOWS
+
+#Uncomment this line if you find minimised enums are breaking your code's data formats. (default is to make enums as small as possible to hold all values)
+#CFLAGS += -fno-short-enums
+
+#These flags work with both builds
+LD_FLAGS := 
+
+# Beeb coprocessor 
+PLATFORM_OBJ = beebScreen/pcScreen.o 
+
+include Makefile.files
+
+LIB = -lc -lm
+
+all: AW.exe
+
+debug: all
+	gdb ./AW.exe
+
+AW.exe: $(OBJ) $(PLATFORM_OBJ)
+	$(CC) $(OBJ) $(PLATFORM_OBJ) $(CFLAGS) -o $(TARGET).exe
+	$(OBJCOPY) --only-keep-debug $(TARGET).exe $(TARGET).dbg
+
+main.o: main.c
+	$(CC) $(CFLAGS) -Dmain=SDL_main -c main.c -o main.o
+
+beebScreen/pcScreen.o: beebScreen/pcScreen.c beebScreen/beebScreen.h
+	$(CC) $(CFLAGS) -c beebScreen/pcScreen.c -o beebScreen/pcScreen.o
+
+include Makefile.common
